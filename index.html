@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Premium Productivity Dashboard</title>
+    
+    <!-- Link to premium Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR NAVIGATION PANEL -->
+    <aside class="sidebar" id="sidebar">
+        <div>
+            <!-- LOGO BRANDING -->
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <span class="logo-text">TaskFlow</span>
+            </div>
+
+            <!-- MAIN VIEWS NAVIGATION -->
+            <ul class="nav-menu">
+                <li class="nav-item active" data-view="all">
+                    <a class="nav-link">
+                        <div class="nav-link-content">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span>All Tasks</span>
+                        </div>
+                        <span class="nav-badge" id="badge-all">0</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-view="today">
+                    <a class="nav-link">
+                        <div class="nav-link-content">
+                            <i data-lucide="calendar-days"></i>
+                            <span>Today</span>
+                        </div>
+                        <span class="nav-badge" id="badge-today">0</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-view="upcoming">
+                    <a class="nav-link">
+                        <div class="nav-link-content">
+                            <i data-lucide="calendar"></i>
+                            <span>Upcoming</span>
+                        </div>
+                        <span class="nav-badge" id="badge-upcoming">0</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-view="completed">
+                    <a class="nav-link">
+                        <div class="nav-link-content">
+                            <i data-lucide="check-circle-2"></i>
+                            <span>Completed</span>
+                        </div>
+                        <span class="nav-badge" id="badge-completed">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- CATEGORIES FILTER -->
+            <div class="sidebar-section-title">Categories</div>
+            <ul class="category-list">
+                <li class="category-item">
+                    <a class="category-link" data-category="Personal">
+                        <span class="category-color-dot"></span>
+                        <span>Personal</span>
+                    </a>
+                </li>
+                <li class="category-item">
+                    <a class="category-link" data-category="Work">
+                        <span class="category-color-dot"></span>
+                        <span>Work</span>
+                    </a>
+                </li>
+                <li class="category-item">
+                    <a class="category-link" data-category="Shopping">
+                        <span class="category-color-dot"></span>
+                        <span>Shopping</span>
+                    </a>
+                </li>
+                <li class="category-item">
+                    <a class="category-link" data-category="Fitness">
+                        <span class="category-color-dot"></span>
+                        <span>Fitness</span>
+                    </a>
+                </li>
+                <li class="category-item">
+                    <a class="category-link" data-category="Other">
+                        <span class="category-color-dot"></span>
+                        <span>Other</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- SIDEBAR SWITCHER FOOTER -->
+        <div class="sidebar-footer">
+            <button class="theme-toggle-btn" id="themeToggleBtn">
+                <i data-lucide="moon" id="themeIcon"></i>
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN PRODUCTIVITY CONTENT DASHBOARD -->
+    <main class="main-content">
+        
+        <!-- HEADER COMPONENT -->
+        <header class="main-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <!-- Responsive hamburger button -->
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="header-title-area">
+                    <h1 class="header-title" id="greetingTitle">Hello! 📝</h1>
+                    <span class="header-subtitle" id="currentDateText">Let's look at your progress today.</span>
+                </div>
+            </div>
+            
+            <!-- SEARCH TASKS BAR -->
+            <div class="search-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search task name or description...">
+            </div>
+        </header>
+
+        <!-- DASHBOARD ANALYTICS GRID -->
+        <section class="dashboard-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-icon"><i data-lucide="files"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalTasks">0</span>
+                    <span class="stat-label">Total Tasks</span>
+                </div>
+            </div>
+            <div class="stat-card stat-completed">
+                <div class="stat-icon"><i data-lucide="check-square"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="completedTasks">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+            <div class="stat-card stat-pending">
+                <div class="stat-icon"><i data-lucide="clock"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="remainingTasks">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+            <!-- Progress Radial Card -->
+            <div class="stat-card stat-score progress-card">
+                <div class="stat-info">
+                    <span class="stat-value" id="productivityScore">0%</span>
+                    <span class="stat-label">Productivity Rate</span>
+                </div>
+                <div class="progress-widget">
+                    <svg width="70" height="70">
+                        <circle class="progress-ring-circle-bg" stroke="var(--border-color)" stroke-width="6" fill="transparent" r="28" cx="35" cy="35"/>
+                        <circle class="progress-ring-circle" id="progressCircle" stroke="var(--primary)" stroke-width="6" fill="transparent" r="28" cx="35" cy="35" stroke-dasharray="175.93" stroke-dashoffset="175.93"/>
+                    </svg>
+                    <span class="progress-percentage" id="progressPercentageText">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASK COMPOSER / ADD SECTION -->
+        <section class="task-controls">
+            <div class="task-composer">
+                <div class="composer-row-main">
+                    <input type="text" class="composer-input" id="taskInput" placeholder="Write a task title...">
+                </div>
+                <div class="composer-row-main" style="margin-bottom: 16px;">
+                    <input type="text" class="composer-input" id="taskDescription" placeholder="Add task details/description (optional)..." style="font-size: 13px; padding: 10px 14px;">
+                </div>
+                <div class="composer-row-extra">
+                    <input type="date" class="composer-date" id="dueDate" title="Due Date">
+                    
+                    <select class="composer-select" id="priority" title="Task Priority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <select class="composer-select" id="category" title="Task Category">
+                        <option value="Personal" selected>Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Fitness">Fitness</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button class="btn-primary" id="addBtn">
+                        <i data-lucide="plus"></i>
+                        <span>Add Task</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTER & SORT CONTROLS -->
+        <div class="list-filter-bar">
+            <div class="filter-title" id="listHeading">
+                All Tasks <span>(<span id="listCount">0</span>)</span>
+            </div>
+            <div class="sort-wrapper">
+                <span class="sort-label">Sort by:</span>
+                <select class="sort-select" id="sortSelect" title="Sort Tasks">
+                    <option value="newest" selected>Newest First</option>
+                    <option value="dueDate">Due Date</option>
+                    <option value="priority">Priority</option>
+                    <option value="alphabetical">Alphabetical</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- TASK CONTAINER LIST -->
+        <ul class="task-list" id="taskList"></ul>
+
+        <!-- LIST FOOTER ACTIONS -->
+        <footer class="list-footer">
+            <div style="font-size: 13px; color: var(--text-secondary);">
+                Active view filters applied.
+            </div>
+            <button class="clear-btn" id="clearCompleted">
+                <i data-lucide="trash-2"></i>
+                <span>Clear Completed Tasks</span>
+            </button>
+        </footer>
+
+    </main>
+</div>
+
+<!-- MODERN MODAL DIALOG FOR EDITING TASKS -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Edit Task details</h3>
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label" for="editTitle">Task Title</label>
+                <input type="text" class="form-control" id="editTitle" required placeholder="What needs to be done?">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="editDesc">Description</label>
+                <input type="text" class="form-control" id="editDesc" placeholder="Any details/notes...">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="editDate">Due Date</label>
+                <input type="date" class="form-control" id="editDate">
+            </div>
+            <div class="form-group" style="display: flex; gap: 12px;">
+                <div style="flex: 1;">
+                    <label class="form-label" for="editPriority">Priority</label>
+                    <select class="form-control" id="editPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div style="flex: 1;">
+                    <label class="form-label" for="editCategory">Category</label>
+                    <select class="form-control" id="editCategory">
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Fitness">Fitness</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" id="cancelModalBtn">Cancel</button>
+            <button class="btn-primary" id="saveModalBtn">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- FLOATING TOAST NOTIFICATION CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- EXTERNAL LIBS & CORE CODE SCRIPTS -->
+<!-- Confetti Celebrations CDN -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- Lucide SVG Icons SDK -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Core script implementation -->
+<script src="script.js"></script>
+
+</body>
+</html>
